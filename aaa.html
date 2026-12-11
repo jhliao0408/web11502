@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-tw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>計數器</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+        }
+        .counter-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .counter-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-increment {
+            background-color: #667eea;
+            color: white;
+        }
+        .btn-increment:hover {
+            background-color: #5568d3;
+        }
+        .btn-decrement {
+            background-color: #f093fb;
+            color: white;
+        }
+        .btn-decrement:hover {
+            background-color: #d076dd;
+        }
+        .btn-reset {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .btn-reset:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="counter-container">
+        <h1>計數器</h1>
+        <div class="counter-display" id="counter">0</div>
+        <div>
+            <button class="btn-decrement" onclick="decrementCounter()">減少</button>
+            <button class="btn-reset" onclick="resetCounter()">重置</button>
+            <button class="btn-increment" onclick="incrementCounter()">增加</button>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+
+        function incrementCounter() {
+            count++;
+            updateDisplay();
+        }
+
+        function decrementCounter() {
+            count--;
+            updateDisplay();
+        }
+
+        function resetCounter() {
+            count = 0;
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('counter').textContent = count;
+        }
+    </script>
+</body>
+</html>

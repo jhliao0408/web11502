@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>倒數計時器</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Arial', sans-serif;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			min-height: 100vh;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+		}
+
+		.container {
+			background: white;
+			border-radius: 20px;
+			padding: 40px;
+			box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+			text-align: center;
+			max-width: 400px;
+			width: 90%;
+		}
+
+		h1 {
+			color: #333;
+			margin-bottom: 30px;
+			font-size: 28px;
+		}
+
+		.input-group {
+			margin-bottom: 20px;
+		}
+
+		label {
+			display: block;
+			color: #555;
+			margin-bottom: 8px;
+			font-weight: bold;
+		}
+
+		input[type="number"] {
+			width: 100%;
+			padding: 12px;
+			font-size: 16px;
+			border: 2px solid #ddd;
+			border-radius: 8px;
+			transition: border-color 0.3s;
+		}
+
+		input[type="number"]:focus {
+			outline: none;
+			border-color: #667eea;
+		}
+
+		.display {
+			font-size: 60px;
+			font-weight: bold;
+			color: #667eea;
+			margin: 30px 0;
+			font-family: 'Courier New', monospace;
+			letter-spacing: 5px;
+		}
+
+		.button-group {
+			display: flex;
+			gap: 10px;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
+		button {
+			padding: 12px 24px;
+			font-size: 16px;
+			font-weight: bold;
+			border: none;
+			border-radius: 8px;
+			cursor: pointer;
+			transition: all 0.3s;
+			flex: 1;
+			min-width: 100px;
+		}
+
+		.start-btn {
+			background-color: #667eea;
+			color: white;
+		}
+
+		.start-btn:hover:not(:disabled) {
+			background-color: #5568d3;
+			transform: translateY(-2px);
+		}
+
+		.pause-btn {
+			background-color: #f59e0b;
+			color: white;
+		}
+
+		.pause-btn:hover:not(:disabled) {
+			background-color: #d97706;
+			transform: translateY(-2px);
+		}
+
+		.reset-btn {
+			background-color: #ef4444;
+			color: white;
+		}
+
+		.reset-btn:hover:not(:disabled) {
+			background-color: #dc2626;
+			transform: translateY(-2px);
+		}
+
+		button:disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+
+		.status {
+			margin-top: 20px;
+			font-size: 14px;
+			color: #888;
+		}
+
+		.finished {
+			color: #ef4444;
+			font-size: 18px;
+			font-weight: bold;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h1>⏱️ 倒數計時器</h1>
+		
+		<div class="input-group">
+			<label for="timeInput">輸入時間（秒）：</label>
+			<input type="number" id="timeInput" min="1" max="3600" value="60" placeholder="輸入秒數">
+		</div>
+
+		<div class="display" id="display">00:00</div>
+
+		<div class="button-group">
+			<button class="start-btn" id="startBtn">開始</button>
+			<button class="pause-btn" id="pauseBtn" disabled>暫停</button>
+			<button class="reset-btn" id="resetBtn">重設</button>
+		</div>
+
+		<div class="status" id="status"></div>
+	</div>
+
+	<script src="countdown-timer.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/22Player.css">
+</head>
+
+<body>
+
+    <div id="thisPlayer">
+        <audio src="music/nothing.mp3" id="myAudio"></audio>
+
+
+        <div id="controlPanel">
+
+            <div id="funButton">
+                <span onclick="playAudio()" id="btnPlay">4</span>
+                <span onclick="stopAudio()">&lt;</span>
+                <span onclick="">9</span>
+                <span onclick="changeTime(-5)">7</span>
+                <span onclick="changeTime(5)">8</span>
+                <span onclick="">:</span>
+                <span onclick="setMute()">V</span>
+            </div>
+            <div id="volControl">
+                <input type="range" id="volRangeBar" max="100" oninput="setVolumeByRangeBar()">
+                <button onclick="setVolume(-1)">-</button>
+                <button onclick="setVolume(1)">+</button>
+                <input type="text" readonly id="volInfo" value="80">
+            </div>
+            <input type="range" id="progressBar" value="0" oninput="setMusicTime()">
+            <div id="infoPanel">
+                <span>00:00/00:00</span>
+                <br>
+                <span>請按播放鍵</span>
+            </div>
+            <select id="musicList" onchange="changeMusic()" multiple>
+                <option value="music/nothing.mp3" selected>Nothing Ganna Change My Love For You</option>
+                <option value="music/moon.mp3">五月天-私奔到月球</option>
+                <option value="music/airball.mp3">周杰倫-告白汽球</option>
+                <option value="music/elysees.mp3">Elysees</option>
+                <option value="music/rain.mp3">Rhythm Of The Rain</option>
+                <option value="music/travel.mp3">校長-帶你去旅行</option>
+
+            </select>
+        </div>
+    
+
+    <script src="js/22Player.js"></script>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <pre>
+                Welcome My Homepage!!
+        Welcome My Homepage!!    dfdsfdsf
+            Welcome My Homepage!!
+        Welcome My Homepage!!
+        
+aaaaaaaa        
+        
+        Welcome My Homepage!!<br>
+        Welcome My Homepage!!
+
+
+    </pre>
+    Welcome My Homepage!! Welcome My Homepage!!
+
+
+    <h3>底下是一組heading標籤的寫法</h3>
+    <pre>
+        &lt;h1 style="background-color: yellow;"&gt;Welcome My Homepage!!&lt;/h1&gt;
+        &lt;h2&gt;Welcome My Homepage!!&lt;/h2&gt;
+        &lt;h3&gt;Welcome My Homepage!!&lt;/h3&gt;
+        &lt;h4&gt;Welcome My Homepage!!&lt;/h4&gt;
+        &lt;h5&gt;Welcome My Homepage!!&lt;/h5&gt;
+        &lt;h6&gt;Welcome My Homepage!!&lt;/h6&gt;
+    </pre>
+
+
+    保留字的替代字
+
+    &lt; &gt; &copy; &checkmark; checkmark
+    <aaaa>asdfdsfdsfdfs</aaaa>
+
+    <pre>
+        <code style="background-color: lightgray;">
+            &lt;script &gt;
+                // State Variables
+                let totalSeconds = 300;       // Initial countdown time (5 minutes)
+                let remainingSeconds = 300;   // Current remaining time
+                let initialSetSeconds = 300;  // Saved for resume/reset reference
+                let timerInterval = null;
+                let timerState = 'STOPPED';   // STOPPED, RUNNING, PAUSED
+
+                // DOM Elements
+                const timerDisplay = document.getElementById('timerDisplay');
+                const statusBadge = document.getElementById('statusBadge');
+                const startBtn = document.getElementById('startBtn');
+                const startBtnText = document.getElementById('startBtnText');
+                const pauseBtn = document.getElementById('pauseBtn');
+                const stopBtn = document.getElementById('stopBtn');
+                const resetBtn = document.getElementById('resetBtn');
+                const inputSection = document.getElementById('inputSection');
+                const inputHours = document.getElementById('inputHours');
+                const inputMinutes = document.getElementById('inputMinutes');
+                const inputSeconds = document.getElementById('inputSeconds');
+                const bgGlow = document.getElementById('bgGlow');
+
+                // Audio notification using Web Audio API (No external URLs needed)
+                function playBeep() {
+                    try {
+                        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                        const oscillator = audioCtx.createOscillator();
+                        const gainNode = audioCtx.createGain();
+
+                        oscillator.type = 'sine';
+                        oscillator.frequency.setValueAtTime(880, audioCtx.currentTime); // A5 note
+                        gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioCtx.destination);
+
+                        oscillator.start();
+                        oscillator.stop(audioCtx.currentTime + 0.6);
+                    } catch (e) {
+                        console.log('Audio context not supported or blocked');
+                    }
+                }
+
+                // Format seconds to HH:MM:SS string
+                function formatTime(seconds) {
+                    const h = Math.floor(seconds / 3600);
+                    const m = Math.floor((seconds % 3600) / 60);
+                    const s = seconds % 60;
+                    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                }
+
+                // Update UI Display
+                function updateDisplay() {
+                    timerDisplay.textContent = formatTime(remainingSeconds);
+                    document.title = `(${formatTime(remainingSeconds)}) 倒數計時器`;
+                }
+
+                // Get total seconds from input fields
+                function getInputTotalSeconds() {
+                    const h = parseInt(inputHours.value) || 0;
+                    const m = parseInt(inputMinutes.value) || 0;
+                    const s = parseInt(inputSeconds.value) || 0;
+                    return (h * 3600) + (m * 60) + s;
+                }
+
+                // Switch Tabs
+                function switchMode(mode) {
+                    const tabTimer = document.getElementById('tabTimer');
+                    const tabPresets = document.getElementById('tabPresets');
+                    const viewTimer = document.getElementById('viewTimer');
+                    const viewPresets = document.getElementById('viewPresets');
+
+                    if (mode === 'timer') {
+                        tabTimer.className = "flex-1 py-2.5 text-sm font-semibold rounded-xl transition-all bg-brand-600 text-white shadow-lg shadow-brand-500/20";
+                        tabPresets.className = "flex-1 py-2.5 text-sm font-semibold rounded-xl text-slate-400 hover:text-white transition-all";
+                        viewTimer.classList.remove('hidden');
+                        viewPresets.classList.add('hidden');
+                    } else {
+                        tabPresets.className = "flex-1 py-2.5 text-sm font-semibold rounded-xl transition-all bg-brand-600 text-white shadow-lg shadow-brand-500/20";
+                        tabTimer.className = "flex-1 py-2.5 text-sm font-semibold rounded-xl text-slate-400 hover:text-white transition-all";
+                        viewPresets.classList.remove('hidden');
+                        viewTimer.classList.add('hidden');
+                    }
+                }
+
+                // Set from presets
+                function setPreset(h, m, s) {
+                    inputHours.value = h;
+                    inputMinutes.value = m;
+                    inputSeconds.value = s;
+
+                    totalSeconds = getInputTotalSeconds();
+                    remainingSeconds = totalSeconds;
+                    initialSetSeconds = totalSeconds;
+                    updateDisplay();
+                    switchMode('timer');
+                    showToast('已套用預設時間', `${h}小時 ${m}分鐘 ${s}秒`);
+                }
+
+                // Toast notification helper
+                function showToast(title, message) {
+                    const toast = document.getElementById('toastContainer');
+                    document.getElementById('toastTitle').textContent = title;
+                    document.getElementById('toastMessage').textContent = message;
+
+                    toast.classList.remove('translate-y-24', 'opacity-0');
+                    setTimeout(() => {
+                        toast.classList.add('translate-y-24', 'opacity-0');
+                    }, 3000);
+                }
+
+                // Start or Resume Timer
+                function startTimer() {
+                    if (timerState === 'STOPPED') {
+                        totalSeconds = getInputTotalSeconds();
+                        if (totalSeconds <= 0) {
+                            showToast('注意', '請設定大於 0 的時間！');
+                            return;
+                        }
+                        remainingSeconds = totalSeconds;
+                        initialSetSeconds = totalSeconds;
+                    }
+
+                    if (timerState === 'RUNNING') return;
+
+                    timerState = 'RUNNING';
+                    statusBadge.textContent = '計時中...';
+                    statusBadge.className = "inline-block mt-3 px-3 py-1 text-xs font-medium rounded-full bg-brand-500/20 text-brand-400 border border-brand-500/30 animate-pulse";
+
+                    startBtnText.textContent = '回復';
+                    startBtn.disabled = true;
+                    pauseBtn.disabled = false;
+                    stopBtn.disabled = false;
+                    inputSection.classList.add('opacity-40', 'pointer-events-none');
+                    bgGlow.classList.add('bg-brand-500/20', 'scale-125');
+
+                    clearInterval(timerInterval);
+                    timerInterval = setInterval(() => {
+                        if (remainingSeconds > 0) {
+                            remainingSeconds--;
+                            updateDisplay();
+                        } else {
+                            clearInterval(timerInterval);
+                            timerState = 'STOPPED';
+                            statusBadge.textContent = '時間到！';
+                            statusBadge.className = "inline-block mt-3 px-3 py-1 text-xs font-medium rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30";
+                            startBtnText.textContent = '開始';
+                            startBtn.disabled = false;
+                            pauseBtn.disabled = true;
+                            stopBtn.disabled = true;
+                            inputSection.classList.remove('opacity-40', 'pointer-events-none');
+                            bgGlow.classList.remove('bg-brand-500/20', 'scale-125');
+                            playBeep();
+                            showToast('時間到！', '您的倒數計時已結束。');
+                        }
+                    }, 1000);
+                }
+
+                // Pause Timer
+                function pauseTimer() {
+                    if (timerState !== 'RUNNING') return;
+
+                    clearInterval(timerInterval);
+                    timerState = 'PAUSED';
+                    statusBadge.textContent = '已暫停';
+                    statusBadge.className = "inline-block mt-3 px-3 py-1 text-xs font-medium rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30";
+
+                    startBtn.disabled = false;
+                    startBtnText.textContent = '回復';
+                    pauseBtn.disabled = true;
+                    bgGlow.classList.remove('bg-brand-500/20', 'scale-125');
+                }
+
+                // Stop / Reset to initial or zero
+                function stopTimer() {
+                    clearInterval(timerInterval);
+                    timerState = 'STOPPED';
+                    remainingSeconds = initialSetSeconds;
+                    updateDisplay();
+
+                    statusBadge.textContent = '已停止';
+                    statusBadge.className = "inline-block mt-3 px-3 py-1 text-xs font-medium rounded-full bg-slate-800 text-slate-300 border border-slate-700/50";
+
+                    startBtn.disabled = false;
+                    startBtnText.textContent = '開始';
+                    pauseBtn.disabled = true;
+                    stopBtn.disabled = true;
+                    inputSection.classList.remove('opacity-40', 'pointer-events-none');
+                    bgGlow.classList.remove('bg-brand-500/20', 'scale-125');
+                }
+
+                // Full Reset to 00:00:00
+                function resetTimer() {
+                    clearInterval(timerInterval);
+                    timerState = 'STOPPED';
+                    inputHours.value = 0;
+                    inputMinutes.value = 0;
+                    inputSeconds.value = 0;
+                    remainingSeconds = 0;
+                    initialSetSeconds = 0;
+                    updateDisplay();
+
+                    statusBadge.textContent = '已歸零';
+                    statusBadge.className = "inline-block mt-3 px-3 py-1 text-xs font-medium rounded-full bg-slate-800 text-slate-300 border border-slate-700/50";
+
+                    startBtn.disabled = false;
+                    startBtnText.textContent = '開始';
+                    pauseBtn.disabled = true;
+                    stopBtn.disabled = true;
+                    inputSection.classList.remove('opacity-40', 'pointer-events-none');
+                    bgGlow.classList.remove('bg-brand-500/20', 'scale-125');
+                }
+
+                // Theme Toggle
+                const themeToggle = document.getElementById('themeToggle');
+                const sunIcon = document.getElementById('sunIcon');
+                const moonIcon = document.getElementById('moonIcon');
+
+                themeToggle.addEventListener('click', () => {
+                    const htmlEl = document.documentElement;
+                    if (htmlEl.classList.contains('dark')) {
+                        htmlEl.classList.remove('dark');
+                        sunIcon.classList.add('hidden');
+                        moonIcon.classList.remove('hidden');
+                    } else {
+                        htmlEl.classList.add('dark');
+                        moonIcon.classList.add('hidden');
+                        sunIcon.classList.remove('hidden');
+                    }
+                });
+
+                // Live update input changes to timer preview when stopped
+                [inputHours, inputMinutes, inputSeconds].forEach(input => {
+                    input.addEventListener('input', () => {
+                        if (timerState === 'STOPPED') {
+                            totalSeconds = getInputTotalSeconds();
+                            remainingSeconds = totalSeconds;
+                            initialSetSeconds = totalSeconds;
+                            updateDisplay();
+                        }
+                    });
+                });
+
+                // Initialize display on load
+                window.onload = () => {
+                    totalSeconds = getInputTotalSeconds();
+                    remainingSeconds = totalSeconds;
+                    initialSetSeconds = totalSeconds;
+                    updateDisplay();
+                };
+            &lt;/script &gt;
+        </code>
+    </pre>
+</body>
+
+</html>

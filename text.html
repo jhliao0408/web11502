@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>專業倒數計時器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .timer-font { font-family: 'JetBrains Mono', monospace; }
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.95; transform: scale(0.995); }
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+    <header class="w-full py-6 px-6 border-b border-slate-800/60 backdrop-blur-md bg-slate-900/50 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center shadow-lg shadow-brand-500/20">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-white">多功能倒數計時器</h1>
+                    <p class="text-xs text-slate-400">精準掌控您的專注與時間</p>
+                </div>
+            </div>
+            <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition-all shadow-sm">
+                <svg id="moonIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                <svg id="sunIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center px-4 py-8">
+        <div class="w-full max-w-xl bg-slate-900/80 border border-slate-800/80 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+            
+            <!-- Glow background effect -->
+            <div id="bgGlow" class="absolute -top-24 -left-24 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl pointer-events-none transition-all duration-700"></div>
+
+            <!-- Mode Tabs -->
+            <div class="flex bg-slate-950/60 p-1.5 rounded-2xl mb-8 border border-slate-800/60">
+                <button onclick="switchMode('timer')" id="tabTimer" class="flex-1 py-2.5 text-sm font-semibold rounded-xl transition-all bg-brand-600 text-white shadow-lg shadow-brand-500/20">倒數計時</button>
+                <button onclick="switchMode('presets')" id="tabPresets" class="flex-1 py-2.5 text-sm font-semibold rounded-xl text-slate-400 hover:text-white transition-all">快速預設</button>
+            </div>
+
+            <!-- Timer View -->
+            <div id="viewTimer" class="space-y-8">
+                <!-- Time Display -->
+                <div class="text-center py-6 px-4 bg-slate-950/40 border border-slate-800/50 rounded-2xl relative group">
+                    <div id="timerDisplay" class="timer-font text-6xl sm:text-7xl font-bold tracking-wider text-white drop-shadow-md">
+                        00:05:00
+                    </div>
+                    <div id="statusBadge" class="inline-block mt-3 px-3 py-1 text-xs font-medium rounded-full bg-slate-800 text-slate-300 border border-slate-700/50">
+                        就緒
+                    </div>
+                </div>
+
+                <!-- Custom Time Input Controller (Visible when stopped) -->
+                <div id="inputSection" class="grid grid-cols-3 gap-3 bg-slate-950/30 p-4 rounded-2xl border border-slate-800/40">
+                    <div class="text-center">
+                        <label class="block text-xs text-slate-400 mb-1 font-medium">時 (Hours)</label>
+                        <input type="number" id="inputHours" min="0" max="99" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-center text-lg font-semibold text-white focus:outline-none focus:border-brand-500 transition-colors">
+                    </div>
+                    <div class="text-center">
+                        <label class="block text-xs text-slate-400 mb-1 font-medium">分 (Minutes)</label>
+                        <input type="number" id="inputMinutes" min="0" max="59" value="5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-center text-lg font-semibold text-white focus:outline-none focus:border-brand-500 transition-colors">
+                    </div>
+                    <div class="text-center">
+                        <label class="block text-xs text-slate-400 mb-1 font-medium">秒 (Seconds)</label>
+                        <input type="number" id="inputSeconds" min="0" max="59" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-center text-lg font-semibold text-white focus:outline-none focus:border-brand-500 transition-colors">
+                    </div>
+                </div>
+
+                <!-- Control Buttons Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <button id="startBtn" onclick="startTimer()" class="flex items-center justify-center space-x-2 py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold transition-all shadow-lg shadow-brand-500/20 active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span id="startBtnText">開始</span>
+                    </button>
+                    
+                    <button id="pauseBtn" onclick="pauseTimer()" disabled class="flex items-center justify-center space-x-2 py-3 px-4 rounded-xl bg-slate-800 text-slate-500 font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-700 hover:text-white active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>暫停</span>
+                    </button>
+
+                    <button id="stopBtn" onclick="stopTimer()" disabled class="flex items-center justify-center space-x-2 py-3 px-4 rounded-xl bg-slate-800 text-slate-500 font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:bg-rose-950/40 hover:text-rose-400 hover:border-rose-900 border border-transparent active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"></path></svg>
+                        <span>停止</span>
+                    </button>
+
+                    <button id="resetBtn" onclick="resetTimer()" class="flex items-center justify-center space-x-2 py-3 px-4 rounded-xl bg-slate-800 text-slate-300 font-semibold transition-all hover:bg-slate-700 hover:text-white active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        <span>歸零</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Presets View (Hidden by default) -->
+            <div id="viewPresets" class="hidden space-y-4">
+                <h3 class="text-sm font-semibold text-slate-400 mb-2">常用快速時間設定</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <button onclick="setPreset(0, 1, 0)" class="p-4 rounded-2xl bg-slate-950/40 border border-slate-800 hover:border-brand-500 hover:bg-brand-500/10 transition-all text-left group">
+                        <div class="text-lg font-bold text-white group-hover:text-brand-400">1 分鐘</div>
+                        <div class="text-xs text-slate-500">快速休息 / 提醒</div>
+                    </button>
+                    <button onclick="setPreset(0, 5, 0)" class="p-4 rounded-2xl bg-slate-950/40 border border-slate-800 hover:border-brand-500 hover:bg-brand-500/10 transition-all text-left group">
+                        <div class="text-lg font-bold text-white group-hover:text-brand-400">5 分鐘</div>
+                        <div class="text-xs text-slate-500">短暫休息</div>
+                    </button>
+                    <button onclick="setPreset(0, 15, 0)" class="p-4 rounded-2xl bg-slate-950/40 border border-slate-800 hover:border-brand-500 hover:bg-brand-500/10 transition-all text-left group">
+                        <div class="text-lg font-bold text-white group-hover:text-brand-400">15 分鐘</div>
+                        <div class="text-xs text-slate-500">小憩充電</div>
+                    </button>
+                    <button onclick="setPreset(0, 25, 0)" class="p-4 rounded-2xl bg-slate-950/40 border border-slate-800 hover:border-brand-500 hover:bg-brand-500/10 transition-all text-left group">
+                        <div class="text-lg font-bold text-white group-hover:text-brand-400">25 分鐘</div>
+                        <div class="text-xs text-slate-500">番茄工作法</div>
+                    </button>
+                    <button onclick="setPreset(0, 45, 0)" class="p-4 rounded-2xl bg-slate-950/40 border border-slate-800 hover:border-brand-500 hover:bg-brand-500/10 transition-all text-left group">
+                        <div class="text-lg font-bold text-white group-hover:text-brand-400">45 分鐘</div>
+                        <div class="text-xs text-slate-500">專注學習</div>
+                    </button>
+                    <button onclick="setPreset(1, 0, 0)" class="p-4 rounded-2xl bg-slate-950/40 border border-slate-800 hover:border-brand-500 hover:bg-brand-500/10 transition-all text-left group">
+                        <div class="text-lg font-bold text-white group-hover:text-brand-400">1 小時</div>
+                        <div class="text-xs text-slate-500">深度工作</div>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Notification Message Modal / Toast Box -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 border border-slate-700 text-white px-5 py-4 rounded-2xl shadow-2xl flex items-center space-x-3">
+            <div id="toastIcon" class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-400 flex items-center justify-center font-bold">✓</div>
+            <div>
+                <h4 id="toastTitle" class="text-sm font-semibold">提示</h4>
+                <p id="toastMessage" class="text-xs text-slate-400">倒數計時已完成！</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-6 text-center text-xs text-slate-500 border-t border-slate-900">
+        <p>&copy; 2026 專業倒數計時器網頁. 支援暫停、停止、歸零與回復功能.</p>
+    </footer>
+
+    <script>
+        // State Variables
+        let totalSeconds = 300;       // Initial countdown time (5 minutes)
+        let remainingSeconds = 300;   // Current remaining time
+        let initialSetSeconds = 300;  // Saved for resume/reset reference
+        let timerInterval = null;
+        let timerState = 'STOPPED';   // STOPPED, RUNNING, PAUSED
+
+        // DOM Elements
+        const timerDisplay = document.getElementById('timerDisplay');
+        const statusBadge = document.getElementById('statusBadge');
+        const startBtn = document.getElementById('startBtn');
+        const startBtnText = document.getElementById('startBtnText');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const inputSection = document.getElementById('inputSection');
+        const inputHours = document.getElementById('inputHours');
+        const inputMinutes = document.getElementById('inputMinutes');
+        const inputSeconds = document.getElementById('inputSeconds');
+        const bgGlow = document.getElementById('bgGlow');
+
+        // Audio notification using Web Audio API (No external URLs needed)
+        function playBeep() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(880, audioCtx.currentTime); // A5 note
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.6);
+            } catch (e) {
+                console.log('Audio context not supported or blocked');
+            }
+        }
+
+        // Format seconds to HH:MM:SS string
+        function formatTime(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = seconds % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        // Update UI Display
+        function updateDisplay() {
+            timerDisplay.textContent = formatTime(remainingSeconds);
+            document.title = `(${formatTime(remainingSeconds)}) 倒數計時器`;
+        }
+
+        // Get total seconds from input fields
+        function getInputTotalSeconds() {
+            const h = parseInt(inputHours.value) || 0;
+            const m = parseInt(inputMinutes.value) || 0;
+            const s = parseInt(inputSeconds.value) || 0;
+            return (h * 3600) + (m * 60) + s;
+        }
+
+        // Switch Tabs
+        function switchMode(mode) {
+            const tabTimer = document.getElementById('tabTimer');
+            const tabPresets = document.getElementById('tabPresets');
+            const viewTimer = document.getElementById('viewTimer');
+            const viewPresets = document.getElementById('viewPresets');
+
+            if (mode === 'timer') {
+                tabTimer.className = "flex-1 py-2.5 text-sm font-semibold rounded-xl transition-all bg-brand-600 text-white shadow-lg shadow-brand-500/20";
+                tabPresets.className = "flex-1 py-2.5 text-sm font-semibold rounded-xl text-slate-400 hover:text-white transition-all";
+                viewTimer.classList.remove('hidden');
+                viewPresets.classList.add('hidden');
+            } else {
+                tabPresets.className = "flex-1 py-2.5 text-sm font-semibold rounded-xl transition-all bg-brand-600 text-white shadow-lg shadow-brand-500/20";
+                tabTimer.className = "flex-1 py-2.5 text-sm font-semibold rounded-xl text-slate-400 hover:text-white transition-all";
+                viewPresets.classList.remove('hidden');
+                viewTimer.classList.add('hidden');
+            }
+        }
+
+        // Set from presets
+        function setPreset(h, m, s) {
+            inputHours.value = h;
+            inputMinutes.value = m;
+            inputSeconds.value = s;
+            
+            totalSeconds = getInputTotalSeconds();
+            remainingSeconds = totalSeconds;
+            initialSetSeconds = totalSeconds;
+            updateDisplay();
+            switchMode('timer');
+            showToast('已套用預設時間', `${h}小時 ${m}分鐘 ${s}秒`);
+        }
+
+        // Toast notification helper
+        function showToast(title, message) {
+            const toast = document.getElementById('toastContainer');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Start or Resume Timer
+        function startTimer() {
+            if (timerState === 'STOPPED') {
+                totalSeconds = getInputTotalSeconds();
+                if (totalSeconds <= 0) {
+                    showToast('注意', '請設定大於 0 的時間！');
+                    return;
+                }
+                remainingSeconds = totalSeconds;
+                initialSetSeconds = totalSeconds;
+            }
+
+            if (timerState === 'RUNNING') return;
+
+            timerState = 'RUNNING';
+            statusBadge.textContent = '計時中...';
+            statusBadge.className = "inline-block mt-3 px-3 py-1 text-xs font-medium rounded-full bg-brand-500/20 text-brand-400 border border-brand-500/30 animate-pulse";
+            
+            startBtnText.textContent = '回復';
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            stopBtn.disabled = false;
+            inputSection.classList.add('opacity-40', 'pointer-events-none');
+            bgGlow.classList.add('bg-brand-500/20', 'scale-125');
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (remainingSeconds > 0) {
+                    remainingSeconds--;
+                    updateDisplay();
+                } else {
+                    clearInterval(timerInterval);
+                    timerState = 'STOPPED';
+                    statusBadge.textContent = '時間到！';
+                    statusBadge.className = "inline-block mt-3 px-3 py-1 text-xs font-medium rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30";
+                    startBtnText.textContent = '開始';
+                    startBtn.disabled = false;
+                    pauseBtn.disabled = true;
+                    stopBtn.disabled = true;
+                    inputSection.classList.remove('opacity-40', 'pointer-events-none');
+                    bgGlow.classList.remove('bg-brand-500/20', 'scale-125');
+                    playBeep();
+                    showToast('時間到！', '您的倒數計時已結束。');
+                }
+            }, 1000);
+        }
+
+        // Pause Timer
+        function pauseTimer() {
+            if (timerState !== 'RUNNING') return;
+            
+            clearInterval(timerInterval);
+            timerState = 'PAUSED';
+            statusBadge.textContent = '已暫停';
+            statusBadge.className = "inline-block mt-3 px-3 py-1 text-xs font-medium rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30";
+            
+            startBtn.disabled = false;
+            startBtnText.textContent = '回復';
+            pauseBtn.disabled = true;
+            bgGlow.classList.remove('bg-brand-500/20', 'scale-125');
+        }
+
+        // Stop / Reset to initial or zero
+        function stopTimer() {
+            clearInterval(timerInterval);
+            timerState = 'STOPPED';
+            remainingSeconds = initialSetSeconds;
+            updateDisplay();
+
+            statusBadge.textContent = '已停止';
+            statusBadge.className = "inline-block mt-3 px-3 py-1 text-xs font-medium rounded-full bg-slate-800 text-slate-300 border border-slate-700/50";
+            
+            startBtn.disabled = false;
+            startBtnText.textContent = '開始';
+            pauseBtn.disabled = true;
+            stopBtn.disabled = true;
+            inputSection.classList.remove('opacity-40', 'pointer-events-none');
+            bgGlow.classList.remove('bg-brand-500/20', 'scale-125');
+        }
+
+        // Full Reset to 00:00:00
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerState = 'STOPPED';
+            inputHours.value = 0;
+            inputMinutes.value = 0;
+            inputSeconds.value = 0;
+            remainingSeconds = 0;
+            initialSetSeconds = 0;
+            updateDisplay();
+
+            statusBadge.textContent = '已歸零';
+            statusBadge.className = "inline-block mt-3 px-3 py-1 text-xs font-medium rounded-full bg-slate-800 text-slate-300 border border-slate-700/50";
+            
+            startBtn.disabled = false;
+            startBtnText.textContent = '開始';
+            pauseBtn.disabled = true;
+            stopBtn.disabled = true;
+            inputSection.classList.remove('opacity-40', 'pointer-events-none');
+            bgGlow.classList.remove('bg-brand-500/20', 'scale-125');
+        }
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        themeToggle.addEventListener('click', () => {
+            const htmlEl = document.documentElement;
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            } else {
+                htmlEl.classList.add('dark');
+                moonIcon.classList.add('hidden');
+                sunIcon.classList.remove('hidden');
+            }
+        });
+
+        // Live update input changes to timer preview when stopped
+        [inputHours, inputMinutes, inputSeconds].forEach(input => {
+            input.addEventListener('input', () => {
+                if (timerState === 'STOPPED') {
+                    totalSeconds = getInputTotalSeconds();
+                    remainingSeconds = totalSeconds;
+                    initialSetSeconds = totalSeconds;
+                    updateDisplay();
+                }
+            });
+        });
+
+        // Initialize display on load
+        window.onload = () => {
+            totalSeconds = getInputTotalSeconds();
+            remainingSeconds = totalSeconds;
+            initialSetSeconds = totalSeconds;
+            updateDisplay();
+        };
+    </script>
+</body>
+</html>

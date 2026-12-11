@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        //變數的scope
+        var a = 5, b = 0;
+        let x = 2, y = 0;
+
+
+        function cal() {
+            var c = a + b;
+            let z = x + y;
+            console.log(c);
+            console.log(z);
+        }
+        cal();
+
+        /* 
+                console.log(c);
+                console.log(z); */
+
+        //////////////////////////////////////
+
+        var d = [];
+        //console.log(typeof d);
+
+        for (var i = 0; i < 10; i++) {
+            d[i] = i;
+        }
+
+        console.log(d);
+
+        ///////////////////////////////////////
+
+        /*  function test() {
+             console.log("test");
+         }
+  */
+
+        var test = function () {
+            console.log("test");
+
+
+        }
+        test();
+
+
+        ////////////////////////////
+        var f = [];
+
+
+        for (let i = 0; i < 10; i++) {
+            f[i] = function () {
+                console.log(i);
+
+            }
+        }
+
+        console.log(f);
+
+        f[2]();
+        f[3]();
+        f[5]();
+
+
+
+
+        //////////////////////////////////////////
+        let qq = [];
+        for (let i = 0; i < 10; i++) {
+            qq[i] = function () {
+                console.log(i);
+
+            }
+        }
+        qq[2]();
+        qq[3]();
+        qq[4]();
+        qq[5]();
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>

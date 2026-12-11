@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <style>
+        #table1 {
+            border: 2px solid black;
+            width: 300px;
+            /*  background-color: rgb(197, 126, 33); */
+
+            box-shadow: 0 0 20px black;
+        }
+
+
+        #table1 td,
+        #table1 th {
+            border: 1px solid black;
+            /* background-color: rgb(37, 207, 22); */
+        }
+
+        #table1 tfoot {
+            text-align: center;
+        }
+
+        .textRed {
+            color: red;
+        }
+
+
+        /*     tbody>tr:nth-child(2)>td:nth-child(2) {
+            color: red;
+        } */
+
+
+        #table1 tbody>tr:first-child+tr>td:first-child+td {
+            color: red;
+        }
+
+
+        #table1 tbody>tr:hover {
+            background-color: pink;
+
+        }
+
+        a:link {
+            /* text-decoration: none; */
+            color: brown;
+        }
+
+
+        a:visited {
+            text-decoration: line-through;
+            color: rgb(238, 166, 33);
+        }
+
+
+        a:hover {
+            background-color: yellow;
+            color: red;
+            font-size: 1.5rem;
+        }
+
+        a:active {
+            font-size: 1.2rem;
+
+            color: rgb(9, 136, 57);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <a href="#dafddafdsf">這是一個超連結</a>
+
+    <hr>
+
+    <table id="table1">
+        <caption>成績單</caption>
+        <thead>
+            <tr>
+                <th>姓名</th>
+                <th>國文</th>
+                <th>英文</th>
+            </tr>
+        </thead>
+
+
+        <tbody>
+            <tr>
+                <td>張三</td>
+                <td>88</td>
+                <td>95</td>
+
+            </tr>
+            <tr>
+                <td>李四</td>
+                <td>76</td>
+                <td>80</td>
+
+            </tr>
+
+            <tr>
+                <td>王五</td>
+                <td>78</td>
+                <td>91</td>
+
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3">製表人:王小明</td>
+
+            </tr>
+
+        </tfoot>
+    </table>
+
+    <hr>
+
+    <table>
+        <tfoot>
+            <tr>
+                <td colspan="3">製表人:王小明</td>
+
+            </tr>
+        </tfoot>
+        <tbody>
+            <tr>
+                <td>a</td>
+                <td>b</td>
+                <td>c</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td>i</td>
+                <td>j</td>
+                <td>k</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>5</td>
+                <td>6</td>
+            </tr>
+        </tbody>
+        <thead>
+            <tr>
+                <th>欄1</th>
+                <th>欄2</th>
+                <th>欄3</th>
+            </tr>
+        </thead>
+        <caption>三年二班成績單</caption>
+    </table>
+</body>
+
+</html>

@@ -1,0 +1,152 @@
+:root {
+    --vol-thumb-appearance: none;
+    --vol-thumb-background-color: rgb(0, 0, 0);
+    --vol-thumb-height: 20px;
+    --vol-thumb-width: 25px;
+    --vol-thumb-border: 2px solid rgb(255, 255, 255);
+    --vol-thumb-border-radius: 3px;
+
+    --progress-appearance: none;
+    --progress-width: 5px;
+    --progress-height: 5px;
+    --progress-background-color: rgb(197, 7, 0);
+    --progress-border-radius: 50%;
+    --progress-transition: 0.5s;
+    --progress-hover-width: 15px;
+    --progress-hover-height: 15px;
+}
+
+
+
+#controlPanel {
+    border: 1px solid black;
+    width: 500px;
+    /*  height: 250px; */
+    padding: 20px;
+    margin: auto;
+    border-radius: 5px;
+    text-align: center;
+}
+
+#controlPanel>div {
+    margin-bottom: 20px;
+}
+
+#funButton>span {
+    box-shadow: 0 0 3px black;
+    padding: 5px;
+    cursor: pointer;
+    font-family: webdings;
+    font-size: 3rem;
+}
+
+#musicList {
+    width: inherit;
+
+    text-align: center;
+    background-color: rgb(255, 253, 240);
+    height: 150px;
+}
+
+#volControl>button {
+    border-radius: 50%;
+}
+
+#volControl>input[type="text"] {
+    width: 30px;
+    background-color: black;
+    color: yellow;
+    text-align: center;
+}
+
+#volRangeBar {
+    appearance: none;
+    /*  background-color: rgb(197, 196, 196); */
+    /*  background: linear-gradient(to right, orange 80%, rgb(197, 196, 196) 20%); */
+    height: 10px;
+    border: 1px solid gray;
+    width: 80%;
+}
+
+#volRangeBar::-webkit-slider-thumb {
+    appearance: var(--vol-thumb-appearance);
+    background-color: var(--vol-thumb-background-color);
+    height: var(--vol-thumb-height);
+    width: var(--vol-thumb-width);
+    border: var(--vol-thumb-border);
+    border-radius: var(--vol-thumb-radius);
+}
+
+#volRangeBar::-moz-range-thumb {
+    appearance: var(--vol-thumb-appearance);
+    background-color: var(--vol-thumb-background-color);
+    height: var(--vol-thumb-height);
+    width: var(--vol-thumb-width);
+    border: var(--vol-thumb-border);
+    border-radius: var(--vol-thumb-radius);
+}
+
+
+#volRangeBar {
+    appearance: none;
+    width: 78%;
+    border: 1px solid gray;
+    height: 10px;
+    background-color: lightgray;
+    /*    background: linear-gradient(to right, orange  80% , lightgray 20%); */
+
+}
+
+#volRangeBar::-webkit-slider-thumb {
+    appearance: var(--vol-thumb-appearance);
+    background-color: var(--vol-thumb-background-color);
+    width: var(--vol-thumb-width);
+    height: var(--vol-thumb-height);
+    border-radius: var(--vol-thumb-border-radius);
+    border: var(--vol-thumb-border);
+}
+
+#cvolRangeBar::-moz-range-thumb {
+    appearance: var(--vol-thumb-appearance);
+    background-color: var(--vol-thumb-background-color);
+    width: var(--vol-thumb-width);
+    height: var(--vol-thumb-height);
+    border-radius: var(--vol-thumb-border-radius);
+    border: var(--vol-thumb-border);
+}
+
+#progressBar {
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    background-color: rgb(236, 236, 234);
+    margin-bottom: 20px;
+}
+
+#progressBar::-webkit-slider-thumb {
+    appearance: var(--progress-appearance);
+    background-color: var(--progress-background-color);
+    width: var(--progress-width);
+    height: var(--progress-height);
+}
+
+#progressBar::-webkit-slider-thumb:hover {
+    width: var(--progress-hover-width);
+    height: var(--progress-hover-height);
+    border-radius: var(--progress-border-radius);
+    transition: var(--progress-transition);
+}
+
+#progressBar::-moz-range-thumb {
+    appearance: var(--progress-appearance);
+    background-color: var(--progress-background-color);
+    width: var(--progress-width);
+    height: var(--progress-height);
+}
+
+#progressBar::-moz-range-thumb:hover {
+    width: var(--progress-hover-width);
+    height: var(--progress-hover-height);
+    border-radius: var(--progress-border-radius);
+    transition: var(--progress-transition);
+}

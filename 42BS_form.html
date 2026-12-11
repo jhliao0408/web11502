@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <style>
+        .bg-photo {
+            background-image: url('/photos/00.jpg');
+            background-repeat: round;
+        }
+
+        .text-shadow {
+            text-shadow: 1px 1px 3px black;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="modalLoginForm">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Login</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="txtEmail" class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="txtEmail" placeholder="YourAccount@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="txtPwd" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="txtPwd"></input>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="CheckAccount">
+                        <label class="form-check-label" for="CheckAccount">記住我</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success">Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="d-none d-print-block">衝三小朋友!!不要亂印人家的網頁!!</div>
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container">
+            <a class="navbar-brand" href="#">杯具旅行社</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Link</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            Dropdown
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link disabled">Disabled</a>
+                    </li>
+                </ul>
+                <form class="d-flex" action="https://www.google.com/search">
+                    <input class="form-control me-2" type="search" placeholder="Search" name="q" />
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container d-print-none">
+        <div class="fs-4 mt-1 row">
+            <div class="col-10">
+                <i class="bi bi-facebook text-primary"></i>
+                <i class="bi bi-line text-white bg-success rounded p-1 fs-5"></i>
+                <i class="bi bi-github"></i>
+                <i class="bi bi-linkedin text-primary"></i>
+                <i class="bi bi-twitter-x"></i>
+                <i class="bi bi-twitter text-primary"></i>
+                <i class="bi bi-instagram text-warning-emphasis"></i>
+                <i class="bi bi-threads"></i>
+            </div>
+            <div class="col-2 text-end">
+                <span class="" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="登入網站"><a href="#"
+                        class="bi bi-person text-dark" data-bs-toggle="modal"
+                        data-bs-target="#modalLoginForm"></a></span>
+
+                <a href="#" class="bi bi-mailbox2 text-dark" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                    data-bs-title="寫信給我"></a>
+            </div>
+        </div>
+
+
+        <header class="bg-secondary-subtle p-5 rounded mt-2 bg-photo">
+            <div class="row ">
+                <div class="col-12 col-lg-7">
+                    <h1 class="fw-bold text-light text-shadow">世界那麼大 我想去看看</h1>
+                    <h3 class="fw-bold  text-light text-shadow">錢包那麼小 是能看三小</h3>
+                    <hr class="my-4">
+                    <button class="btn btn-success btn-lg">瞭解更多 <i class="bi bi-arrow-right-circle-fill"></i></button>
+                </div>
+
+                <div class="col-lg-5 d-none d-lg-block">
+                    <img src="photos/01.jpg" class="rounded img-fluid">
+                </div>
+            </div>
+        </header>
+        <hr>
+
+        <section>
+
+            <div class="row">
+                <div class="col-xl-4 col-md-6 mb-4">
+                    <div class="card border-primary h-100">
+                        <img src="photos/01.jpg" class="card-img-top">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="card-title fw-bold">馬雅文化遺跡 <i
+                                    class="bi bi-globe-central-south-asia text-info"></i></h4>
+                            <p class="card-text">馬雅文化遺跡馬雅文化遺跡馬雅文化遺跡馬雅文化遺跡馬雅文化遺跡
+                                馬雅文化遺跡馬雅文化遺跡馬雅文化遺跡馬雅文化遺跡
+                            </p>
+
+                            <div class="d-grid gap-2 mt-auto">
+                                <a href="#" class="btn btn-primary"><i class="bi bi-camera-reels-fill"></i> 詳細行程介紹</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-6 mb-4">
+
+                    <div class="card h-100">
+                        <img src="photos/02.jpg" class="card-img-top">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="card-title fw-bold">吳哥窟</h4>
+                            <p class="card-text">吳哥窟吳哥窟吳哥窟吳哥窟吳哥窟
+                                吳哥窟吳哥窟吳哥窟吳哥窟吳哥窟吳哥窟
+                                吳哥窟吳哥窟吳哥窟吳哥窟吳哥窟
+                            </p>
+                            <div class="d-grid gap-2 mt-auto">
+                                <a href="#" class="btn btn-primary">詳細行程介紹</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-6 mb-4">
+
+                    <div class="card h-100">
+                        <img src="photos/03.jpg" class="card-img-top">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="card-title fw-bold">下龍灣</h4>
+                            <p class="card-text">下龍灣下龍灣下龍灣下龍灣下龍灣
+                                下龍灣下龍灣下龍灣下龍灣下龍灣下龍灣下龍灣
+                                下龍灣下龍灣下龍灣下龍灣下龍灣下龍灣下龍灣下龍灣
+                            </p>
+                            <div class="d-grid gap-2 mt-auto">
+                                <a href="#" class="btn btn-primary mt-auto">詳細行程介紹</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-md-6 mb-4">
+
+                    <div class="card h-100">
+                        <img src="photos/04.jpg" class="card-img-top">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="card-title fw-bold">埃及金字塔</h4>
+                            <p class="card-text">埃及金字塔埃及金字塔埃及金字塔
+                                埃及金字塔埃及金字塔埃及金字塔埃及金字塔
+                                埃及金字塔埃及金字塔埃及金字塔埃及金字塔
+                                埃及金字塔埃及金字塔埃及金字塔埃及金字塔埃及金字塔
+                            </p>
+                            <div class="d-grid gap-2 mt-auto">
+                                <a href="#" class="btn btn-primary">詳細行程介紹</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-6 mb-4">
+
+                    <div class="card h-100">
+                        <img src="photos/05.jpg" class="card-img-top">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="card-title fw-bold">聖伯多祿大殿</h4>
+                            <p class="card-text">聖伯多祿大殿聖伯多祿大殿聖伯多祿大殿聖伯多祿大殿
+                                聖伯多祿大殿聖伯多祿大殿聖伯多祿大殿聖伯多祿大殿聖伯多祿大殿聖伯多祿大殿
+                                聖伯多祿大殿聖伯多祿大殿聖伯多祿大殿聖伯多祿大殿聖伯多祿大殿
+                            </p>
+                            <div class="d-grid gap-2 mt-auto">
+                                <a href="#" class="btn btn-primary">詳細行程介紹</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-6 mb-4">
+
+                    <div class="card h-100">
+                        <img src="photos/06.jpg" class="card-img-top">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="card-title fw-bold">台北101</h4>
+                            <p class="card-text">台北101台北101台北101
+                                台北101台北101台北101
+                                台北101台北101台北101台北101台北101
+                                台北101台北101台北101台北101台北101
+                            </p>
+                            <div class="d-grid gap-2 mt-auto">
+                                <a href="#" class="btn btn-primary">詳細行程介紹</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-6 mb-4">
+
+                    <div class="card h-100">
+                        <img src="photos/07.jpg" class="card-img-top">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="card-title fw-bold">尼加拉大瀑布</h4>
+                            <p class="card-text">尼加拉大瀑布尼加拉大瀑布尼加拉大瀑布尼加拉大瀑布尼加拉大瀑布
+                                尼加拉大瀑布尼加拉大瀑布尼加拉大瀑布
+                                尼加拉大瀑布尼加拉大瀑布尼加拉大瀑布尼加拉大瀑布尼加拉大瀑布
+                            </p>
+                            <div class="d-grid gap-2 mt-auto">
+                                <a href="#" class="btn btn-primary">詳細行程介紹</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-6 mb-4">
+
+                    <div class="card h-100">
+                        <img src="photos/08.jpg" class="card-img-top">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="card-title fw-bold">雪梨歌劇院</h4>
+                            <p class="card-text">雪梨歌劇院雪梨歌劇院雪梨歌劇院雪梨歌劇院雪梨歌劇院雪梨歌劇院雪梨歌劇院
+                                雪梨歌劇院雪梨歌劇院雪梨歌劇院雪梨歌劇院雪梨歌劇院
+                            </p>
+                            <div class="d-grid gap-2 mt-auto">
+                                <a href="#" class="btn btn-primary">詳細行程介紹</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script>
+        //啟動tooltips
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+
+
+        const modalLoginForm = document.getElementById('modalLoginForm')
+        modalLoginForm.addEventListener('shown.bs.modal', event => {
+            //alert("Modal使用完畢!!");
+        })
+    </script>
+
+</body>
+
+</html>
